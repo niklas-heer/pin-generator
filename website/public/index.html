@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>PIN Generator · Encrypt a PIN for paper backup</title>
+  <meta name="description" content="Encrypt a PIN digit by digit using one secret PIN so you can write the encrypted number down safely. Runs locally in your browser with zero network calls.">
+  <link rel="canonical" href="https://pin.nheer.io/">
+  <meta property="og:title" content="PIN Generator · Write a PIN down without exposing it">
+  <meta property="og:description" content="Subtract one secret PIN digit by digit to write down an encrypted backup, then add it back in your head when you need it.">
+  <meta property="og:image" content="https://pin.nheer.io/og-card.svg">
+  <meta property="og:url" content="https://pin.nheer.io/">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="/icon.svg">
+  <link rel="preload" href="/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.mjs"></script>
+</head>
+<body>
+  <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+    <symbol id="unlock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.6-1.7"/></symbol>
+    <symbol id="sheets" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 5V3H4v13h1"/></symbol>
+    <symbol id="card-icon" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></symbol>
+    <symbol id="print-icon" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7" rx="1"/></symbol>
+    <symbol id="swap" viewBox="0 0 24 24"><path d="M7 7h11l-3-3M17 17H6l3 3"/></symbol>
+  </svg>
+  <header>
+    <a class="brand" href="#demo"><img width="38" height="38" src="/icon.svg" alt="">PIN Generator</a>
+    <nav aria-label="Primary">
+      <a href="#how-it-works">How it works</a>
+      <a href="https://github.com/niklas-heer/pin-generator" data-event="github">GitHub <svg aria-hidden="true"><use href="#out"/></svg></a>
+    </nav>
+  </header>
+  <main>
+    <section id="demo" aria-label="PIN calculator">
+      <div class="intro">
+        <h1>Write a PIN down without exposing it<span>.</span></h1>
+        <p>Subtract one secret PIN digit by digit to make a paper backup. Add it back in your head later.</p>
+      </div>
+      <noscript>Turn on JavaScript to use the interactive PIN calculator, or read how the digit math works below.</noscript>
+      <div class="workbench">
+        <div class="workspace">
+          <div class="line">
+            <h2>PIN calculator</h2>
+            <div class="mode-switch" role="group" aria-label="Calculation mode">
+              <button type="button" data-mode="encrypt" aria-pressed="true"><svg aria-hidden="true"><use href="#lock"/></svg>Encrypt PIN</button>
+              <button type="button" data-mode="decrypt" aria-pressed="false"><svg aria-hidden="true"><use href="#unlock"/></svg>Decrypt PIN</button>
+            </div>
+          </div>
+
+          <div class="presets" role="group" aria-label="Sample presets">
+            <button type="button" data-preset="example" aria-pressed="true">Original 2016 example</button>
+            <button type="button" data-preset="bike" aria-pressed="false">Bike lock (4 digits)</button>
+            <button type="button" data-preset="phone" aria-pressed="false">Phone passcode (6 digits)</button>
+          </div>
+          <p class="sample-note" id="input-hint">Sample numbers are loaded by default. Every calculation runs locally in your browser.</p>
+
+          <div class="inputs">
+            <div class="field">
+              <label for="primary-pin" id="primary-label">Real PIN</label>
+              <input id="primary-pin" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" maxlength="12" value="4313" aria-describedby="input-hint">
+            </div>
+            <div class="field">
+              <label for="secret-pin">Secret PIN</label>
+              <input id="secret-pin" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" maxlength="12" value="9796" aria-describedby="input-hint">
+            </div>
+          </div>
+
+          <div class="math-board" aria-live="polite">
+            <div class="math-head">
+              <span id="math-title">Digit-by-digit subtraction</span>
+              <span class="math-rule" id="math-rule">Add 10 when the result is below 0</span>
+            </div>
+            <div id="math-grid" class="math-grid" role="list" aria-label="Digit-by-digit calculation"></div>
+            <p id="validation" class="validation" role="status" hidden></p>
+          </div>
+        </div>
+
+        <div class="inspector">
+          <div class="line">
+            <h2 id="output-heading">Encrypted PIN</h2>
+            <span class="status" id="stage">4 digits · Ready</span>
+          </div>
+
+          <div class="result-panel">
+            <span class="result-caption" id="result-caption">Safe to write down on paper</span>
+            <code id="output-pin" class="result-digits" aria-live="polite">5627</code>
+            <p class="result-check" id="result-check">Check in your head: add 9796 digit by digit and drop carries to recover 4313.</p>
+          </div>
+
+          <div class="actions">
+            <button type="button" id="copy" class="primary"><svg aria-hidden="true"><use href="#sheets"/></svg><span role="status">Copy encrypted PIN</span></button>
+            <button type="button" id="toggle-card" class="secondary" aria-expanded="false" aria-controls="wallet-panel"><svg aria-hidden="true"><use href="#card-icon"/></svg><span>Paper wallet card</span></button>
+          </div>
+
+          <div id="wallet-panel" class="wallet-panel" hidden>
+            <div class="field">
+              <label for="card-label">Card label</label>
+              <input id="card-label" type="text" maxlength="32" value="Bank card (sample)" autocomplete="off">
+            </div>
+            <div id="wallet-card" class="wallet-card" aria-label="Printable paper wallet card">
+              <div class="card-top">
+                <span class="card-eyebrow">PIN NOTE</span>
+                <span id="card-title" class="card-title">Bank card (sample)</span>
+              </div>
+              <div class="card-body">
+                <span class="card-label-small">Encrypted PIN</span>
+                <code id="card-pin" class="card-pin">5627</code>
+              </div>
+              <p class="card-rule">Rule: add your secret PIN digit by digit. Drop any carry (5 + 9 = 14 → 4).</p>
+              <p class="card-safety">Your secret PIN is never shown or printed on this card.</p>
+            </div>
+            <button type="button" id="print-card" class="print-btn"><svg aria-hidden="true"><use href="#print-icon"/></svg>Print wallet card</button>
+          </div>
+        </div>
+
+        <div class="ledger-bar">
+          <span class="prompt" aria-hidden="true">=</span>
+          <code id="formula" aria-label="Compact digit formula">4313 − 9796 (mod 10) = 5627</code>
+          <button type="button" id="swap-mode"><svg aria-hidden="true"><use href="#swap"/></svg><span>Verify by decrypting</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="how-it-works" aria-labelledby="how-title">
+      <div>
+        <p class="eyebrow">2016 / CoffeeScript / Browser</p>
+        <h2 id="how-title">How it works &amp; security model</h2>
+        <div class="source-links">
+          <a href="https://github.com/niklas-heer/pin-generator/blob/master/assets/js/pin-helper.coffee" data-event="github">Read the original CoffeeScript <svg aria-hidden="true"><use href="#out"/></svg></a>
+          <a href="https://github.com/niklas-heer/pin-generator/blob/master/index.html" data-event="github">View the 2016 page <svg aria-hidden="true"><use href="#out"/></svg></a>
+        </div>
+      </div>
+      <ol>
+        <li>
+          <h3>Subtract to hide, add to recover</h3>
+          <p>To encrypt a PIN, subtract each digit of your secret PIN from the matching digit of your real PIN. When the result is negative, add 10. With the 2016 example, <code>4313</code> minus <code>9796</code> gives <code>5627</code>. To recover the real PIN at an ATM, add <code>5627</code> and <code>9796</code> digit by digit and drop any carry: <code>5 + 9 = 14</code> becomes <code>4</code>.</p>
+        </li>
+        <li>
+          <h3>Why it works for a single PIN</h3>
+          <p>This is modular digit addition, the same math behind a one-time pad in base 10. If your secret PIN is random and used only once, the written number reveals nothing on its own. Every 4-digit real PIN maps to a valid 4-digit secret.</p>
+        </li>
+        <li>
+          <h3>Security limits to keep in mind</h3>
+          <p>Reusing one secret PIN across many cards weakens protection. If someone learns one real PIN and reads its paper card, they can subtract the two to find your secret PIN and unlock every other card that used it. Avoid easy-to-guess secrets like birthdays or years, and use a dedicated password manager for critical accounts.</p>
+        </li>
+        <li>
+          <h3>Built in 2016, kept in your browser</h3>
+          <p>Niklas built the first version of PIN Generator in 2016 with CoffeeScript and Material Design Lite. This page keeps the exact same digit calculation in plain client-side JavaScript. Your PIN digits never leave this tab and never touch a server.</p>
+        </li>
+      </ol>
+    </section>
+  </main>
+  <footer>
+    <a href="https://nheer.io/?v=1">More projects <svg aria-hidden="true"><use href="#out"/></svg></a>
+    <details>
+      <summary>Privacy</summary>
+      <p>I count daily totals for views, encryptions, decryptions, preset clicks, wallet card previews, copies, and GitHub clicks. Each counts once per page load. No PINs, secret digits, card labels, or visitor IDs go to the counter. Do Not Track and Global Privacy Control turn it off.</p>
+    </details>
+    <a href="https://nheer.com/">Niklas Heer</a>
+  </footer>
+</body>
+</html>

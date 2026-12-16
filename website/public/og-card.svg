@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <rect width="1200" height="630" fill="#f6f4ec"/>
+  <rect x="44" y="44" width="1112" height="542" rx="28" fill="#fffefb" stroke="#1b2936" stroke-width="4"/>
+  <rect x="52" y="592" width="1104" height="10" rx="5" fill="#1b2936"/>
+
+  <g transform="translate(96, 102)">
+    <rect width="54" height="54" rx="14" fill="#15466d"/>
+    <rect x="11" y="11" width="11.5" height="11.5" rx="3" fill="#fffaf0"/>
+    <rect x="31.5" y="11" width="11.5" height="11.5" rx="3" fill="#fffaf0" opacity="0.55"/>
+    <rect x="11" y="31.5" width="11.5" height="11.5" rx="3" fill="#fffaf0" opacity="0.55"/>
+    <rect x="31.5" y="31.5" width="11.5" height="11.5" rx="3" fill="#ffbe78"/>
+    <text x="72" y="39" font-family="system-ui, -apple-system, sans-serif" font-size="34" font-weight="800" fill="#17212b" letter-spacing="-1">PIN Generator</text>
+  </g>
+
+  <text x="96" y="246" font-family="system-ui, -apple-system, sans-serif" font-size="60" font-weight="800" fill="#17212b" letter-spacing="-2">Write a PIN down</text>
+  <text x="96" y="314" font-family="system-ui, -apple-system, sans-serif" font-size="60" font-weight="800" fill="#17212b" letter-spacing="-2">without exposing it<tspan fill="#1d5a8a">.</tspan></text>
+  <text x="96" y="374" font-family="system-ui, -apple-system, sans-serif" font-size="25" fill="#4a5968">Add or subtract one secret PIN digit by digit.</text>
+  <text x="96" y="408" font-family="system-ui, -apple-system, sans-serif" font-size="25" fill="#4a5968">Everything stays in your browser.</text>
+
+  <text x="96" y="514" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="22" font-weight="700" fill="#1d5a8a">pin.nheer.io</text>
+
+  <g transform="translate(690, 118)">
+    <rect width="414" height="394" rx="20" fill="#eef2f0" stroke="#cfd4ce" stroke-width="2"/>
+    <text x="32" y="48" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" font-weight="700" fill="#4a5968">2016 EXAMPLE · DECRYPT</text>
+
+    <text x="32" y="106" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="20" fill="#4a5968">Encrypted</text>
+    <g transform="translate(178, 72)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="32" font-weight="800" text-anchor="middle" fill="#17212b">
+      <rect x="0" y="0" width="46" height="48" rx="8" fill="#fffefb" stroke="#cfd4ce" stroke-width="2"/><text x="23" y="35">5</text>
+      <rect x="54" y="0" width="46" height="48" rx="8" fill="#fffefb" stroke="#cfd4ce" stroke-width="2"/><text x="77" y="35">6</text>
+      <rect x="108" y="0" width="46" height="48" rx="8" fill="#fffefb" stroke="#cfd4ce" stroke-width="2"/><text x="131" y="35">2</text>
+      <rect x="162" y="0" width="46" height="48" rx="8" fill="#fffefb" stroke="#cfd4ce" stroke-width="2"/><text x="185" y="35">7</text>
+    </g>
+
+    <text x="32" y="172" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="20" fill="#4a5968">+ Secret</text>
+    <g transform="translate(178, 138)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="32" font-weight="800" text-anchor="middle" fill="#17212b">
+      <rect x="0" y="0" width="46" height="48" rx="8" fill="#fffefb" stroke="#cfd4ce" stroke-width="2"/><text x="23" y="35">9</text>
+      <rect x="54" y="0" width="46" height="48" rx="8" fill="#fffefb" stroke="#cfd4ce" stroke-width="2"/><text x="77" y="35">7</text>
+      <rect x="108" y="0" width="46" height="48" rx="8" fill="#fffefb" stroke="#cfd4ce" stroke-width="2"/><text x="131" y="35">9</text>
+      <rect x="162" y="0" width="46" height="48" rx="8" fill="#fffefb" stroke="#cfd4ce" stroke-width="2"/><text x="185" y="35">6</text>
+    </g>
+
+    <line x1="32" y1="208" x2="386" y2="208" stroke="#1b2936" stroke-width="2.5"/>
+
+    <g transform="translate(178, 224)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" font-weight="700" text-anchor="middle">
+      <rect x="0" y="0" width="46" height="32" rx="6" fill="#fbf0df"/><text x="16" y="22" fill="#9c4b00" text-decoration="line-through">1</text><text x="30" y="22" fill="#17212b">4</text>
+      <rect x="54" y="0" width="46" height="32" rx="6" fill="#fbf0df"/><text x="70" y="22" fill="#9c4b00" text-decoration="line-through">1</text><text x="84" y="22" fill="#17212b">3</text>
+      <rect x="108" y="0" width="46" height="32" rx="6" fill="#fbf0df"/><text x="124" y="22" fill="#9c4b00" text-decoration="line-through">1</text><text x="138" y="22" fill="#17212b">1</text>
+      <rect x="162" y="0" width="46" height="32" rx="6" fill="#fbf0df"/><text x="178" y="22" fill="#9c4b00" text-decoration="line-through">1</text><text x="192" y="22" fill="#17212b">3</text>
+    </g>
+
+    <text x="32" y="316" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="20" font-weight="700" fill="#1d5a8a">Real PIN</text>
+    <g transform="translate(178, 282)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="32" font-weight="800" text-anchor="middle" fill="#fffaf0">
+      <rect x="0" y="0" width="46" height="50" rx="8" fill="#15466d"/><text x="23" y="36">4</text>
+      <rect x="54" y="0" width="46" height="50" rx="8" fill="#15466d"/><text x="77" y="36">3</text>
+      <rect x="108" y="0" width="46" height="50" rx="8" fill="#15466d"/><text x="131" y="36">1</text>
+      <rect x="162" y="0" width="46" height="50" rx="8" fill="#15466d"/><text x="185" y="36">3</text>
+    </g>
+
+    <text x="32" y="368" font-family="system-ui, -apple-system, sans-serif" font-size="16" fill="#4a5968">Drop any carry digit: 5 + 9 = 14 → 4</text>
+  </g>
+</svg>
